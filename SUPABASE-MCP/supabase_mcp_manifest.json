@@ -1,0 +1,134 @@
+{
+  "name": "Supabase Database",
+  "version": "1.0.0",
+  "description": "MCP server for interacting with Supabase databases",
+  "entry_point": "src/supabase_mcp_server/__main__.py",
+  "tools": [
+    {
+      "name": "read_table_rows",
+      "description": "Read data from a Supabase table with optional filtering, sorting, and pagination",
+      "parameters": {
+        "table_name": {
+          "type": "string",
+          "description": "Name of the table to read from"
+        },
+        "columns": {
+          "type": "string",
+          "description": "Comma-separated list of columns to return",
+          "optional": true
+        },
+        "filters": {
+          "type": "object",
+          "description": "Key-value pairs for filtering records",
+          "optional": true
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of records to return",
+          "optional": true
+        },
+        "order_by": {
+          "type": "string",
+          "description": "Column to order results by",
+          "optional": true
+        },
+        "order_direction": {
+          "type": "string",
+          "description": "Direction to order results (asc or desc)",
+          "optional": true
+        }
+      }
+    },
+    {
+      "name": "create_table_records",
+      "description": "Insert one or more records into a Supabase table",
+      "parameters": {
+        "table_name": {
+          "type": "string",
+          "description": "Name of the table to insert into"
+        },
+        "records": {
+          "type": ["object", "array"],
+          "description": "Record or array of records to insert"
+        },
+        "returning": {
+          "type": "string",
+          "description": "What to return after insertion (minimal, representation)",
+          "optional": true
+        }
+      }
+    },
+    {
+      "name": "update_table_records",
+      "description": "Update records in a Supabase table that match the given filters",
+      "parameters": {
+        "table_name": {
+          "type": "string",
+          "description": "Name of the table to update"
+        },
+        "updates": {
+          "type": "object",
+          "description": "Key-value pairs of columns to update and their new values"
+        },
+        "filters": {
+          "type": "object",
+          "description": "Key-value pairs for filtering which records to update"
+        },
+        "returning": {
+          "type": "string",
+          "description": "What to return after update (minimal, representation)",
+          "optional": true
+        }
+      }
+    },
+    {
+      "name": "delete_table_records",
+      "description": "Delete records from a Supabase table that match the given filters",
+      "parameters": {
+        "table_name": {
+          "type": "string",
+          "description": "Name of the table to delete from"
+        },
+        "filters": {
+          "type": "object",
+          "description": "Key-value pairs for filtering which records to delete"
+        },
+        "returning": {
+          "type": "string",
+          "description": "What to return after deletion (minimal, representation)",
+          "optional": true
+        }
+      }
+    }
+  ],
+  "environment": {
+    "SUPABASE_URL": {
+      "description": "Supabase project URL",
+      "required": true
+    },
+    "SUPABASE_SERVICE_KEY": {
+      "description": "Supabase service role key",
+      "required": true
+    },
+    "MCP_SERVER_NAME": {
+      "description": "Name of the MCP server",
+      "default": "Supabase MCP Server",
+      "required": false
+    },
+    "LOG_LEVEL": {
+      "description": "Logging level",
+      "default": "INFO",
+      "required": false
+    },
+    "SUPABASE_SCHEMA": {
+      "description": "Database schema to use",
+      "default": "public",
+      "required": false
+    },
+    "SUPABASE_TIMEOUT": {
+      "description": "Connection timeout in seconds",
+      "default": "30",
+      "required": false
+    }
+  }
+}

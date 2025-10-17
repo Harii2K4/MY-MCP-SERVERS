@@ -1,19 +1,26 @@
 """
-Main data cleaning and formatting pipeline.
+file: pipeline.py
+description: Main data cleaning and formatting pipeline.Also has convinience functions for summary and section-wise output
 """
 
 import os
 from typing import Optional, Dict, Any, List
 from pathlib import Path
 
-from .cleaner import clean_all
-from .section_splitter import split_into_sections, get_section_count, flatten_sections
-from .formatters import (
+from data_cleaning.cleaner import clean_all
+from data_cleaning.section_splitter import split_into_sections, get_section_count, flatten_sections
+from data_cleaning.formatters import (
     format_for_llm,
     create_table_of_contents,
     chunk_content,
     format_section_for_llm
 )
+
+
+#add system path
+import sys
+import os 
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def clean_and_format_content(
@@ -120,92 +127,8 @@ def _format_as_sections(sections) -> Dict[str, str]:
     }
 
 
-def process_file(
-    input_path: str,
-    output_path: Optional[str] = None,
-    **kwargs
-) -> Dict[str, Any]:
-    """
-    Process a file through the cleaning pipeline.
-    
-    Args:
-        input_path (str): Path to input file.
-        output_path (Optional[str]): Path to save cleaned output. If None, doesn't save.
-        **kwargs: Additional arguments to pass to clean_and_format_content.
-        
-    Returns:
-        Dict[str, Any]: Processing results from clean_and_format_content.
-    """
-    # Read input file
-    with open(input_path, 'r', encoding='utf-8') as f:
-        content = f.read()
-    
-    # Process content
-    result = clean_and_format_content(content, **kwargs)
-    
-    # Optionally save output
-    if output_path:
-        with open(output_path, 'w', encoding='utf-8') as f:
-            f.write(result['cleaned_content'])
-        
-        # Also save stats
-        stats_path = output_path.replace('.txt', '_stats.txt').replace('.md', '_stats.txt')
-        with open(stats_path, 'w', encoding='utf-8') as f:
-            f.write("Document Statistics\n")
-            f.write("=" * 50 + "\n\n")
-            for key, value in result['stats'].items():
-                if isinstance(value, dict):
-                    f.write(f"{key}:\n")
-                    for sub_key, sub_value in value.items():
-                        f.write(f"  {sub_key}: {sub_value}\n")
-                else:
-                    f.write(f"{key}: {value}\n")
-    
-    return result
 
 
-def batch_process_directory(
-    input_dir: str,
-    output_dir: str,
-    file_pattern: str = '*.txt',
-    **kwargs
-) -> Dict[str, Dict[str, Any]]:
-    """
-    Process all files in a directory.
-    
-    Args:
-        input_dir (str): Directory containing input files.
-        output_dir (str): Directory to save processed files.
-        file_pattern (str): Glob pattern for files to process.
-        **kwargs: Additional arguments to pass to clean_and_format_content.
-        
-    Returns:
-        Dict[str, Dict[str, Any]]: Dictionary mapping filenames to processing results.
-    """
-    input_path = Path(input_dir)
-    output_path = Path(output_dir)
-    
-    # Create output directory if it doesn't exist
-    output_path.mkdir(parents=True, exist_ok=True)
-    
-    results = {}
-    
-    for file_path in input_path.glob(file_pattern):
-        output_file = output_path / f"cleaned_{file_path.name}"
-        
-        try:
-            result = process_file(
-                str(file_path),
-                str(output_file),
-                **kwargs
-            )
-            results[file_path.name] = result
-            print(f"✓ Processed: {file_path.name}")
-        except Exception as e:
-            print(f"✗ Error processing {file_path.name}: {str(e)}")
-            results[file_path.name] = {'error': str(e)}
-    
-    return results
 
 
 def get_cleaning_summary(stats: Dict[str, Any]) -> str:

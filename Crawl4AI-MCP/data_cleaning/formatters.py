@@ -1,11 +1,17 @@
 """
-Formatting utilities for preparing content for LLM consumption.
+file: formatters.py
+description: Formatting utilities for preparing content for LLM consumption.
+             Implements header normalisation ,adding of Table of contents and chunking and section markers of content.
 """
 
 import re
 from typing import List, Optional
-from .section_splitter import Section, flatten_sections
+from data_cleaning.section_splitter import Section
 
+#add system path 
+import sys
+import os 
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 def format_for_llm(content: str, max_section_length: Optional[int] = None,
                    include_metadata: bool = False) -> str:

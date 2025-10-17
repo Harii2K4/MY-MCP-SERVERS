@@ -1,9 +1,17 @@
 """
-Core cleaning functions for removing unwanted content and formatting.
+file: cleaner.py
+description: Core cleaning functions for removing unwanted content and formatting from the raw content scraped from websites.
+             Implements the removal of navbar and sidebar content from the beginning of the document.
+             Implenets cleaning of text and striping space from the content.
+             
 """
 
 import re
 from typing import List
+import sys
+import os 
+#add the project root to sys.path
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def remove_navigation(content: str) -> str:
@@ -20,9 +28,9 @@ def remove_navigation(content: str) -> str:
     """
     lines = content.split('\n')
     
-    # Find the first line that starts with '#' (markdown header)
+    # Find the first line that starts with a single '#' (markdown header)
     for i, line in enumerate(lines):
-        if line.strip().startswith('#'):
+        if line.strip().startswith('#') and line.strip().split(' ')[1]!="#":
             # Return content from this line onward
             return '\n'.join(lines[i:])
     

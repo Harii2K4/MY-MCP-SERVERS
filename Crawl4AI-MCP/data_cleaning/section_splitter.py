@@ -1,11 +1,16 @@
 """
-Section splitting utilities for organizing markdown content.
+file: section_splitter.py
+description:Section splitting utilities for organizing markdown content.Implents splitting of section and flattening sections for output.Defines the section dataclass
 """
 
 import re
 from typing import List, Dict, Optional
 from dataclasses import dataclass
 
+#add system path
+import sys
+import os 
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 @dataclass
 class Section:

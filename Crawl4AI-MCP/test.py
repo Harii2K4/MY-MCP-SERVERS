@@ -4,22 +4,16 @@ description: Test file for testing and experimeenting with Crawl4Ai capabilities
 """
 
 import asyncio
-import json
-from models import SingleWebpageCrawlResponse
-from mcp_components.tools.simple_crawl import simple_crawl_tool
-import sys
-from pathlib import Path
-
-
-# Fix Windows console encoding for emojis
-if sys.platform == 'win32':
-    sys.stdout.reconfigure(encoding='utf-8')
-
+from mcp_components.tools.functions.deep_crawl import deep_crawl_tool_function
 
 async def main():
-    response_payload:SingleWebpageCrawlResponse=await simple_crawl_tool("https://trends.builtwith.com/websitelist/Responsive-Tables")
-    print(response_payload.model_dump()["metadata"])
+    
+    result = await deep_crawl_tool_function(
+        url="https://langchain-ai.github.io/langgraph/tutorials/get-started/1-build-basic-chatbot/",
+        args={}
+    )
+    print(result)
 
 if __name__ == "__main__":
     asyncio.run(main())
-    
+

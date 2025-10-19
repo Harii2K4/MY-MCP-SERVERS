@@ -37,7 +37,7 @@ from typing import Dict, Any
 # Add the project root to sys.path for relative imports
 import sys
 import os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 # Import global logging
 from logging_config import get_logger
@@ -103,7 +103,8 @@ async def simple_crawl_tool_function(url: str, args: Dict[str, Any]) -> SingleWe
     }
 
     # Configure headless browser for crawling
-    browser_config = BrowserConfig(headless=True, verbose=True)
+    # Note: verbose=False to prevent stdout pollution in MCP protocol
+    browser_config = BrowserConfig(headless=True, verbose=False)
 
     # Configure BM25 content filter if requested and query is provided
     if args.get("BM25_filter") and args.get("query"):

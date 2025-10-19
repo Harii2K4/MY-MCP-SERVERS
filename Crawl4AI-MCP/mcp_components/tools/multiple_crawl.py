@@ -23,7 +23,7 @@ from concurrent.futures import ProcessPoolExecutor
 # Add the project root to sys.path
 import sys
 import os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 # Import global logging
 from logging_config import get_logger
@@ -71,8 +71,9 @@ async def multiple_crawl_tool_function(urls: list[str]) -> dict:
     # Initialize response list to store results from all URLs
     responses = []
     
-    # Configure browser to run in headless mode with verbose logging
-    browser_config = BrowserConfig(headless=True, verbose=True)
+    # Configure browser to run in headless mode
+    # Note: verbose=False to prevent stdout pollution in MCP protocol
+    browser_config = BrowserConfig(headless=True, verbose=False)
 
     
 

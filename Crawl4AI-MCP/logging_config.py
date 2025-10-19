@@ -70,8 +70,9 @@ def setup_logging(
     formatter = logging.Formatter(LOG_FORMAT, datefmt=DATE_FORMAT)
     
     # Add console handler (only INFO and above)
+    # CRITICAL: Use sys.stderr for MCP servers - stdout is reserved for JSON-RPC messages only
     if log_to_console:
-        console_handler = logging.StreamHandler(sys.stdout)
+        console_handler = logging.StreamHandler(sys.stderr)
         console_handler.setLevel(console_level)
         console_handler.setFormatter(formatter)
         root_logger.addHandler(console_handler)
